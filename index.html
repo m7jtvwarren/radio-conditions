@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b25">
+    <meta name="description" content="Worldwide ham radio propagation conditions, live solar-terrestrial charts, and a Maidenhead-grid DX path planner.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://www.hamqsl.com; img-src 'self' https://www.hamqsl.com data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; object-src 'none'; base-uri 'self'; frame-src 'none'">
+    <title>Radio Conditions — Worldwide propagation desk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Radio Conditions home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 5v22M9 27h14M11 15l5-10 5 10M5 11c-2 3-2 7 0 10M27 11c2 3 2 7 0 10M9 14c-1 2-1 4 0 6M23 14c1 2 1 4 0 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">RADIO<span>CONDITIONS</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="region-tag"><span class="region-dot"></span> WORLDWIDE CONDITIONS</span>
+        <span class="utc-clock" id="utc-clock">UTC --:--:--</span>
+      </div>
+      <p class="header-signoff">Made by M7JTV Warren · Hope you have fun on the air · Best 73s.</p>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> WORLDWIDE SPACE WEATHER / HF CONDITIONS</p>
+          <h1>Make the most of<br><span>the band.</span></h1>
+          <p class="intro-copy">A worldwide snapshot of solar and geomagnetic activity, live HF band guidance, and a path planner for your next contact.</p>
+        </div>
+        <div class="intro-stamp" aria-label="Worldwide amateur radio conditions">
+          <span class="stamp-top">LOOK UP</span>
+          <span class="stamp-main">WORLD</span>
+          <span class="stamp-bottom">AMATEUR RADIO</span>
+        </div>
+      </section>
+
+      <section class="conditions-section" aria-labelledby="conditions-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / WORLDWIDE CONDITIONS</p>
+            <h2 id="conditions-heading">The numbers that matter</h2>
+          </div>
+          <p class="section-note"><span class="live-dot"></span><span id="feed-status">Connecting to global data…</span></p>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card metric-solar">
+            <div class="metric-top">
+              <span class="metric-label">SOLAR FLUX INDEX</span>
+              <span class="metric-icon" aria-hidden="true">☼</span>
+            </div>
+            <div class="metric-value"><span id="sfi-value">—</span><span class="metric-unit">sfu</span></div>
+            <p class="metric-caption">10.7 cm radiation · SFU</p>
+            <div class="metric-foot"><span id="sfi-state">Waiting for data</span></div>
+          </article>
+          <article class="metric-card metric-kp">
+            <div class="metric-top">
+              <span class="metric-label">K-INDEX</span>
+              <span class="metric-icon" aria-hidden="true">◉</span>
+            </div>
+            <div class="metric-value"><span id="kp-value">—</span><span class="metric-unit">/ 9</span></div>
+            <p class="metric-caption">3-hour geomagnetic activity</p>
+            <div class="metric-foot"><span id="kp-state">Waiting for data</span></div>
+          </article>
+          <article class="metric-card metric-aindex">
+            <div class="metric-top">
+              <span class="metric-label">A-INDEX</span>
+              <span class="metric-icon" aria-hidden="true">◌</span>
+            </div>
+            <div class="metric-value"><span id="aindex-value">—</span></div>
+            <p class="metric-caption">Daily average magnetic activity</p>
+            <div class="metric-foot"><span id="aindex-state">Waiting for data</span></div>
+          </article>
+          <article class="metric-card metric-wind">
+            <div class="metric-top">
+              <span class="metric-label">SOLAR WIND</span>
+              <span class="metric-icon" aria-hidden="true">↗</span>
+            </div>
+            <div class="metric-value"><span id="wind-value">—</span><span class="metric-unit">km/s</span></div>
+            <p class="metric-caption">Solar wind speed</p>
+            <div class="metric-foot"><span id="wind-state">Waiting for data</span></div>
+          </article>
+        </div>
+        <div class="extra-readings" aria-label="Additional solar-terrestrial readings">
+          <span>Sunspots <strong id="sunspots-value">—</strong></span>
+          <span>X-ray <strong id="xray-value">—</strong></span>
+          <span>Geomagnetic field <strong id="geomag-value">—</strong></span>
+          <span>Signal noise <strong id="noise-value">—</strong></span>
+          <span>Last source update <strong id="source-updated">—</strong></span>
+        </div>
+        <p class="source-note">Global data from <a href="https://hamradiofornontechies.com/current-ham-radio-conditions/" target="_blank" rel="noreferrer">Current Ham Radio Conditions</a>, using <a href="https://www.hamqsl.com/solar.html" target="_blank" rel="noreferrer">N0NBH / HamQSL</a> charts and feed. Auto-refreshes every 3 hours; data may be delayed.</p>
+      </section>
+
+      <section class="charts-section" aria-labelledby="charts-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / LIVE GLOBAL CHARTS</p>
+            <h2 id="charts-heading">Conditions around the Earth</h2>
+          </div>
+          <span class="planner-badge"><span aria-hidden="true">↻</span> REFRESHES EVERY 3 HOURS</span>
+        </div>
+        <div class="chart-grid">
+          <a class="chart-card" href="https://www.hamqsl.com/solar.html" target="_blank" rel="noreferrer">
+            <span class="chart-title">SOLAR ACTIVITY</span>
+            <img class="live-chart" data-chart="solarsun" src="https://www.hamqsl.com/solarsun.php" alt="Live global solar-terrestrial activity chart" loading="lazy">
+          </a>
+          <a class="chart-card" href="https://www.hamqsl.com/solar.html" target="_blank" rel="noreferrer">
+            <span class="chart-title">MOON &amp; EARTH</span>
+            <img class="live-chart" data-chart="moonglobe" src="https://www.hamqsl.com/moonglobe.php" alt="Live global moon and Earth chart" loading="lazy">
+          </a>
+          <a class="chart-card" href="https://www.hamqsl.com/solar.html" target="_blank" rel="noreferrer">
+            <span class="chart-title">GLOBAL MUF</span>
+            <img class="live-chart" data-chart="solarmuf" src="https://www.hamqsl.com/solarmuf.php" alt="Live worldwide maximum usable frequency chart" loading="lazy">
+          </a>
+        </div>
+      </section>
+
+      <section class="key-section" aria-labelledby="key-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / HOW TO READ THE NUMBERS</p>
+            <h2 id="key-heading">Quick reference</h2>
+          </div>
+        </div>
+        <div class="key-grid">
+          <article class="key-card">
+            <h3>SFI <span>Solar Flux Index</span></h3>
+            <p>Higher solar flux generally supports better long-distance HF propagation on the higher bands.</p>
+            <ul class="key-list">
+              <li><span>70–79</span><strong>Not good</strong></li>
+              <li><span>80–89</span><strong>Good</strong></li>
+              <li><span>90–99</span><strong>Better</strong></li>
+              <li><span>100+</span><strong>Best</strong></li>
+            </ul>
+          </article>
+          <article class="key-card">
+            <h3>K-Index <span>3-hour magnetic activity</span></h3>
+            <p>Lower K is quieter. Higher values indicate increasing geomagnetic disturbance.</p>
+            <ul class="key-list key-list-dense">
+              <li><span>K 0</span><strong>Inactive</strong></li>
+              <li><span>K 1</span><strong>Very quiet</strong></li>
+              <li><span>K 2</span><strong>Quiet</strong></li>
+              <li><span>K 3</span><strong>Unsettled</strong></li>
+              <li><span>K 4</span><strong>Active</strong></li>
+              <li><span>K 5</span><strong>Minor storm</strong></li>
+              <li><span>K 6</span><strong>Major storm</strong></li>
+              <li><span>K 7</span><strong>Severe storm</strong></li>
+              <li><span>K 8</span><strong>Very severe storm</strong></li>
+              <li><span>K 9</span><strong>Extremely severe storm</strong></li>
+            </ul>
+          </article>
+          <article class="key-card">
+            <h3>A-Index <span>Daily average magnetic activity</span></h3>
+            <p>Daily planetary average; rising values can mean more unsettled HF conditions.</p>
+            <ul class="key-list">
+              <li><span>0–7</span><strong>Quiet</strong></li>
+              <li><span>8–15</span><strong>Unsettled</strong></li>
+              <li><span>16–29</span><strong>Active</strong></li>
+              <li><span>30–49</span><strong>Minor storm</strong></li>
+              <li><span>50–99</span><strong>Major storm</strong></li>
+              <li><span>100–400</span><strong>Severe storm</strong></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="planner-section" aria-labelledby="planner-heading" id="planner">
+        <div class="section-heading planner-heading">
+          <div>
+            <p class="eyebrow">04 / DX PATH PLANNER</p>
+            <h2 id="planner-heading">Where are you aiming?</h2>
+          </div>
+          <span class="planner-badge"><span aria-hidden="true">⌖</span> MAIDENHEAD LOCATORS</span>
+        </div>
+
+        <div class="planner-layout">
+          <form class="planner-form" id="planner-form">
+            <div class="locator-fields">
+              <label class="field">
+                <span>YOUR GRID</span>
+                <input id="from-grid" name="from" type="text" value="IO91wm" maxlength="6" autocomplete="off" spellcheck="false" aria-describedby="grid-help">
+              </label>
+              <span class="route-arrow" aria-hidden="true">→</span>
+              <label class="field">
+                <span>DX GRID</span>
+                <input id="to-grid" name="to" type="text" value="FN31pr" maxlength="6" autocomplete="off" spellcheck="false" aria-describedby="grid-help">
+              </label>
+            </div>
+            <p class="field-help" id="grid-help">Enter a 4- or 6-character Maidenhead locator.</p>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button type="submit" class="plan-button">CALCULATE PATH <span aria-hidden="true">↗</span></button>
+          </form>
+
+          <div class="path-card" aria-live="polite">
+            <div class="path-card-head">
+              <span class="metric-label">GREAT-CIRCLE PATH</span>
+              <span class="path-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.4"/>
+                  <path d="M3.8 12h16.4M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5C9.6 18.2 8.4 15.4 8.4 12s1.2-6.2 3.6-8.5Z" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="m15.4 8.6 2.9-2.9-.9 4.1-2 .8Z" fill="currentColor"/>
+                </svg>
+              </span>
+            </div>
+            <div class="path-stats">
+              <div><span class="path-number" id="distance-value">3,600</span><span class="path-unit">km</span><span class="path-detail">DISTANCE</span></div>
+              <div class="path-divider"></div>
+              <div><span class="path-number" id="bearing-value">287</span><span class="path-unit">°</span><span class="path-detail">BEARING</span></div>
+            </div>
+            <div class="route-line">
+              <span class="route-endpoint"><i class="endpoint-dot"></i><span id="from-label">IO91WM</span></span>
+              <span class="route-track"><i></i></span>
+              <span class="route-endpoint route-endpoint-right"><i class="endpoint-dot"></i><span id="to-label">FN31PR</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band-section" aria-labelledby="bands-heading">
+        <div class="section-heading band-heading">
+          <div>
+            <p class="eyebrow">05 / GLOBAL HF BAND GUIDE</p>
+            <h2 id="bands-heading">Current band conditions</h2>
+          </div>
+          <span class="rule-badge">SOURCE CHART DATA</span>
+        </div>
+        <p class="band-intro">Worldwide day and night HF ratings from the live solar-terrestrial feed. These are broad automated estimates, not a local forecast; actual propagation varies by location, time, season and antenna.</p>
+        <div class="band-table-wrap">
+          <table class="band-table">
+            <thead>
+              <tr><th scope="col">BAND GROUP</th><th scope="col">DAY</th><th scope="col">NIGHT</th></tr>
+            </thead>
+            <tbody id="band-rows"></tbody>
+          </table>
+        </div>
+        <p class="geomagnetic-note" id="geomagnetic-note" hidden></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>MADE BY M7JTV WARREN <span class="footer-spark">✳</span></span>
+      <span>Hope you have fun on the air · Best 73s.</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "name": "radio-conditions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Worldwide ham radio propagation conditions and Maidenhead DX path planner.",
+  "author": "M7JTV Warren",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "desktop:start": "npm run build:web && electron .",
+    "desktop:build": "npm run build:web && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "tar": "^8.1.7"
+  },
+  "build": {
+    "appId": "com.m7jtv.radioconditions",
+    "productName": "Radio Conditions",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "www/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    },
+    "artifactName": "Radio-Conditions-${version}-${arch}.${ext}"
+  }
+}
