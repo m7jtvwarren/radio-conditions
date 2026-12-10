@@ -118,7 +118,12 @@ async function loadConditions() {
   if (refreshInProgress) return;
   refreshInProgress = true;
   try {
-    const response = await fetch(DATA_URL, { cache: "no-store" });
+    const feedUrl = new URL(
+      window.location.protocol === "file:" ? DATA_URL : "conditions.xml",
+      document.baseURI,
+    );
+    feedUrl.searchParams.set("refresh", Date.now());
+    const response = await fetch(feedUrl, { cache: "no-store" });
     if (!response.ok) throw new Error(`Global solar-terrestrial feed returned ${response.status}`);
     const text = await response.text();
     const xml = new DOMParser().parseFromString(text, "application/xml");
